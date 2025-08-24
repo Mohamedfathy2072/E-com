@@ -1,0 +1,77 @@
+@extends('layouts.app')
+@section('content')
+    <div class="d-flex align-items-center flex-wrap gap-3 justify-content-between px-3">
+        <h4>{{ __('Manage Delivery Charge') }}</h4>
+
+        <div class="d-flex align-items-center flex-wrap gap-1">
+            @hasPermission('admin.city.index')
+            <a href="{{ route('admin.city.index') }}" class="btn py-2 btn-primary">
+                <i class="fa fa-location-dot"></i>
+                {{ __('Manage Cities') }}
+            </a>
+            @endhasPermission
+            @hasPermission('admin.deliveryCharge.create')
+            <a href="{{ route('admin.deliveryCharge.create') }}" class="btn py-2 btn-primary">
+                <i class="fa fa-plus-circle"></i>
+                {{ __('Create New') }}
+            </a>
+            @endhasPermission
+        </div>
+    </div>
+
+    <div class="container-fluid mt-3">
+
+        <div class="my-3 card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table border table-responsive-lg">
+                        <thead>
+                            <tr>
+                                <th>{{ __('SL') }}</th>
+                                <th class="text-center">{{ __('City') }}</th>
+                                <th class="text-center">{{ __('Charge') }}</th>
+                                <th class="text-center">{{ __('Action') }}</th>
+                            </tr>
+                        </thead>
+                        @forelse($deliveryCharges as $deliveryCharge)
+                            <tr>
+                                <td>
+                                    {{ $loop->iteration }}.
+                                </td>
+
+                                <td class="text-center">{{ $deliveryCharge->city?->name }}</td>
+                                <td class="text-center">{{ showCurrency($deliveryCharge->charge) }}</td>
+
+                                <td class="text-center">
+                                    <div class="d-flex gap-2 justify-content-center">
+                                        @hasPermission('admin.deliveryCharge.edit')
+                                            <a href="{{ route('admin.deliveryCharge.edit', $deliveryCharge->id) }}" class="btn btn-outline-info btn-sm circleIcon">
+                                                <i class="fa-solid fa-pen"></i>
+                                            </a>
+                                        @endhasPermission
+                                        @hasPermission('admin.deliveryCharge.destroy')
+                                            <a href="{{ route('admin.deliveryCharge.destroy', $deliveryCharge->id) }}" class="btn btn-outline-danger btn-sm deleteConfirm circleIcon">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </a>
+                                        @endhasPermission
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td class="text-center" colspan="100%">{{ __('No Data Found') }}</td>
+                            </tr>
+                        @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="my-3">
+            {{ $deliveryCharges->links() }}
+        </div>
+
+    </div>
+@endsection
+
